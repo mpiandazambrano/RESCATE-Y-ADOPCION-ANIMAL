@@ -1,0 +1,42 @@
+@startuml casos-de-uso
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Ciudadano /\nReportante" as Reportante
+actor "Personal\nencargado" as Personal
+actor Voluntario
+actor Veterinario
+actor "Administrador\ndel Refugio" as Admin
+
+Personal <|-- Voluntario
+Personal <|-- Veterinario
+
+rectangle "Sistema de Control de Rescate y Adopción Animal" {
+  usecase "CU01 Crear caso\nde rescate" as CU01
+  usecase "CU02 Consultar estado\ndel reporte" as CU02
+  usecase "CU03 Categorizar especie" as CU03
+  usecase "CU04 Asignar voluntario\no veterinario" as CU04
+  usecase "CU05 Notificar al personal" as CU05
+  usecase "CU06 Consultar casos\nasignados" as CU06
+  usecase "CU07 Cambiar estado\ndel caso" as CU07
+  usecase "CU08 Registrar tratamiento" as CU08
+  usecase "CU09 Registrar adopción" as CU09
+  usecase "CU10 Gestionar personal" as CU10
+}
+
+Reportante --> CU01
+Reportante --> CU02
+Personal --> CU06
+Personal --> CU07
+Veterinario --> CU08
+Admin --> CU03
+Admin --> CU04
+Admin --> CU07
+Admin --> CU09
+Admin --> CU10
+
+CU01 ..> CU05 : <<include>>
+CU04 ..> CU05 : <<include>>
+CU09 ..> CU07 : <<include>>
+CU08 ..> CU07 : <<extend>>
+@enduml
